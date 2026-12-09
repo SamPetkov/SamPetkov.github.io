@@ -105,7 +105,7 @@ function drawVine(canvas, mirrored) {
 
 function updateMargins() {
     frame = 0;
-    if (!wideLayout.matches || document.body.classList.contains('dark-mode')) return;
+    if (!wideLayout.matches) return;
     if (!vinesDrawn) {
         drawVine(margins.querySelector('.vine-left'), false);
         drawVine(margins.querySelector('.vine-right'), true);
@@ -127,5 +127,4 @@ window.addEventListener('resize', queueMarginUpdate);
 window.addEventListener('load', queueMarginUpdate);
 wideLayout.addEventListener('change', queueMarginUpdate);
 reducedMotion.addEventListener('change', queueMarginUpdate);
-themeToggle.addEventListener('click', queueMarginUpdate);
 queueMarginUpdate();
