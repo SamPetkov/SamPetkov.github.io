@@ -55,10 +55,11 @@ body {
 }
 
 .container {
+    --folio-padding: clamp(1.6rem, 6vw, 4.65rem);
     position: relative;
     width: min(56rem, calc(100% - 3rem));
     margin: clamp(1.5rem, 4vw, 3.75rem) auto;
-    padding: clamp(1.6rem, 6vw, 4.65rem);
+    padding: var(--folio-padding);
     border: 1px solid var(--rule);
     background-color: var(--paper);
     background-image:
@@ -115,6 +116,32 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
     .vine { translate: none; }
+}
+
+.margin-scene { display: none; }
+
+@media screen and (min-width: 74rem) {
+    .illustrated-section { position: relative; }
+
+    .margin-scene {
+        display: block;
+        position: absolute;
+        top: 2rem;
+        width: clamp(6.5rem, (100vw - 56rem) / 2 - 2rem, 8.5rem);
+        aspect-ratio: 15 / 32;
+        background: url("assets/manuscript-marginalia.webp") var(--scene-position) center / auto 100% no-repeat;
+        pointer-events: none;
+    }
+
+    .margin-hare {
+        --scene-position: 8%;
+        right: calc(100% + var(--folio-padding) + .75rem);
+    }
+
+    .margin-animals {
+        --scene-position: 90.5%;
+        left: calc(100% + var(--folio-padding) + .75rem);
+    }
 }
 
 a {
