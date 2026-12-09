@@ -4,62 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Samuil Petkov - Theoretical Physics & Biophysics</title>
-    <meta name="description" content="Graduate Student Passionate About Disorder, Dynamics, and Data. Theoretical Physics @ ENS || Research in Biophysics @ UCSD">
-    
-    <!-- Google Fonts: Inter, Uncial Antiqua, and EB Garamond -->
+    <meta name="description" content="Samuil Petkov, theoretical physics graduate student at ENS-PSL. Research in biophysics, probability, combinatorics, and Lean 4 formalization.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Uncial+Antiqua&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="styles.css?v=20260708-illuminated-frame">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Uncial+Antiqua&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css?v=20261209-folio">
 </head>
 <body class="light-mode">
-    <button id="theme-toggle" aria-label="Toggle Dark Mode">
-        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    <button id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+        <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
     </button>
 
-    <div class="manuscript-vines" aria-hidden="true"></div>
+    <div class="manuscript-vines" aria-hidden="true">
+        <canvas class="vine vine-left" width="224" height="1920"></canvas>
+        <canvas class="vine vine-right" width="224" height="1920"></canvas>
+    </div>
 
     <div class="container">
         <header class="header-content">
             <div class="header-text">
-                <h1 class="fade-in"><span class="illuminated-initial">S</span><span class="given-name-rest">amuil</span> <span class="surname">Petkov</span></h1>
-                <h2 class="fade-in delay-1">Theoretical Physics @ ENS | Research in Biophysics @ UCSD</h2>
-                <p class="location fade-in delay-1">Based in Paris, France</p>
-                <div class="links fade-in delay-2">
-                    <a href="https://www.linkedin.com/in/samuil-petkov" target="_blank">LinkedIn</a>
-                    <a href="https://github.com/SamPetkov" target="_blank">GitHub</a>
-                    <a href="mailto:samuil.petkov@ens.psl.eu" target="_blank">Email</a>
-                    <a href="cv.pdf" target="_blank" class="cv-link">Curriculum Vitae</a>
+                <h1><span class="illuminated-initial">S</span><span class="given-name-rest">amuil</span> <span class="surname">Petkov</span></h1>
+                <p class="subtitle">Theoretical physics at ENS-PSL</p>
+                <p class="location">Paris, France</p>
+                <div class="links">
+                    <a href="https://www.linkedin.com/in/samuil-petkov" target="_blank" rel="noopener">LinkedIn</a>
+                    <a href="https://github.com/SamPetkov" target="_blank" rel="noopener">GitHub</a>
+                    <a href="mailto:samuil.petkov@ens.psl.eu">Email</a>
+                    <a href="cv.pdf" target="_blank" rel="noopener" class="cv-link">CV (PDF)</a>
                 </div>
             </div>
-            <div class="header-image fade-in">
-                <img src="profile.jpg" alt="Samuil Petkov Profile Picture" class="profile-pic">
+            <div class="header-image">
+                <img src="profile.jpg" alt="Samuil Petkov" class="profile-pic">
             </div>
         </header>
 
+        <nav class="contents" aria-label="On this page">
+            <a href="#research">Research</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#honors">Honors</a>
+        </nav>
+
         <main>
-            <section id="about" class="fade-in delay-2">
-                <h3>About</h3>
+            <section id="about">
+                <h2>About</h2>
                 <p>
                     <span class="drop-initial">I</span> am a graduate student passionate about <strong>disorder, dynamics, and data</strong>.
-                    Currently, I am a Civil Servant at the Ecole normale supérieure pursuing a degree in Theoretical and Mathematical Physics, 
-                    while also conducting research in Biophysics at UC San Diego under the mentorship of Massimo Vergassola.
+                    I study theoretical and mathematical physics at the École normale supérieure.
+                    My recent work spans mathematical statistics, combinatorics, and formal proofs in Lean 4.
                 </p>
             </section>
 
-            <section id="experience" class="fade-in delay-3">
-                <h3>Experience</h3>
-                
+            <section id="research">
+                <h2>Selected Research</h2>
+                <div class="research-list">
+                    <article class="research-entry">
+                        <h3>Goodness-of-fit testing for the Hüsler–Reiss domain of attraction</h3>
+                        <p>A preprint on limits to uniform power in multivariate extreme-value testing, with a Lean 4 formalization of the main impossibility theorem.</p>
+                        <a href="https://github.com/SamPetkov/hr-gof-lean">Formalization and numerical illustrations</a>
+                    </article>
+                    <article class="research-entry">
+                        <h3>Erdős Problem 625</h3>
+                        <p>A preprint on the gap between the chromatic and cochromatic numbers of random graphs, with a Lean 4 proof of a quantitative lower bound along the full sequence.</p>
+                        <a href="https://github.com/SamPetkov/Erdos/tree/main/625">Preprint and research dossier</a>
+                        <a href="https://github.com/SamPetkov/Erdos625-formalization">Formalization</a>
+                    </article>
+                    <article class="research-entry">
+                        <h3>Erdős Problem 593</h3>
+                        <p>A Lean 4 formalization of the finite classification of obligatory triple systems, building on ingredients from Eric Li’s proof.</p>
+                        <a href="https://github.com/SamPetkov/Erdos593-formalization">Formalization and provenance</a>
+                    </article>
+                    <article class="research-entry">
+                        <h3>A counterexample to WOW-284</h3>
+                        <p>A counterexample to a conjecture on graph distance spectra using the 50-vertex Hoffman–Singleton graph, with exact Python certificates and Lean code.</p>
+                        <a href="https://github.com/SamPetkov/wow284">Manuscript and certificates</a>
+                    </article>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2>Experience</h2>
+
                 <div class="timeline-item">
                     <div class="timeline-meta">
-                        <span class="date">Feb 2026 &mdash; Present</span>
+                        <span class="date">Feb &mdash; Jun 2026</span>
                     </div>
                     <div class="timeline-content">
-                        <h4>Junior Research Scholar</h4>
+                        <h3>Junior Research Scholar</h3>
                         <span class="institution">UC San Diego (Massimo Vergassola Lab)</span>
-                        <p>Creating FEM models of tongues and tentacles under the supervision of Dr. Massimo Vergassola.</p>
+                        <p>Developed finite-element models of tongues and tentacles under the supervision of Dr. Massimo Vergassola.</p>
                         <ul class="tags">
                             <li>C / C++</li>
                             <li>Biophysics</li>
@@ -73,8 +110,8 @@
                         <span class="date">Sep 2024 &mdash; Present</span>
                     </div>
                     <div class="timeline-content">
-                        <h4>Lifelong Civil Servant</h4>
-                        <span class="institution">Ecole normale supérieure</span>
+                        <h3>Lifelong Civil Servant</h3>
+                        <span class="institution">École normale supérieure</span>
                         <p>Lifetime Civil Servant commitment in Paris, France.</p>
                     </div>
                 </div>
@@ -84,7 +121,7 @@
                         <span class="date">Jun 2025 &mdash; Aug 2025</span>
                     </div>
                     <div class="timeline-content">
-                        <h4>Research Intern</h4>
+                        <h3>Research Intern</h3>
                         <span class="institution">École Polytechnique, LadHyX</span>
                         <p>Studied the Partial Coalescence of Air-In-Liquid Compound Drops under the supervision of Dr. Jean-Marie Thoraval. Achieved a novel result: Phase Diagram for Bubble Retention Dynamics for an Air-In-Liquid Compound Drop.</p>
                         <ul class="tags">
@@ -100,7 +137,7 @@
                         <span class="date">May 2021 &mdash; May 2022</span>
                     </div>
                     <div class="timeline-content">
-                        <h4>Assistant Director</h4>
+                        <h3>Assistant Director</h3>
                         <span class="institution">Vox Tua (Youth Development NGO)</span>
                         <p>Implemented two national-level projects for over 1400 disadvantaged students and 32 teachers in rural areas to increase educational quality and equality in Bulgaria. Funded by the US Embassy.</p>
                         <ul class="tags">
@@ -111,16 +148,16 @@
                 </div>
             </section>
 
-            <section id="education" class="fade-in delay-4">
-                <h3>Education</h3>
-                
+            <section id="education">
+                <h2>Education</h2>
+
                 <div class="timeline-item">
                     <div class="timeline-meta">
                         <span class="date">2024 &mdash; Present</span>
                     </div>
                     <div class="timeline-content">
-                        <h4>ENS-PSL</h4>
-                        <span class="institution">Ecole normale supérieure</span>
+                        <h3>ENS-PSL</h3>
+                        <span class="institution">École normale supérieure</span>
                         <p>2024-2025 L3 Physics, 2024-Expected:2027 DENS, 2025-Expected:2026 M1 ICFP.</p>
                         <p><strong>Coursework:</strong> Phase Transitions, Biophysics, Probability, Stochastic Processes, Soft Matter and Interfaces, Dynamical Systems and Chaos, Numerical Methods for PDEs (Project: Von Karman sheets & Airfoils), Machine Learning (Project: Non-Gaussian Diffusion - Galaxy Imaging), Relativistic Quantum Mechanics, Intro to QFT, General Relativity, Cosmology.</p>
                     </div>
@@ -131,7 +168,7 @@
                         <span class="date">2022 &mdash; 2024</span>
                     </div>
                     <div class="timeline-content">
-                        <h4>Lycée Louis-le-Grand</h4>
+                        <h3>Lycée Louis-le-Grand</h3>
                         <p>Intensive two-year French program in mathematics, physics, and chemistry equivalent to the first two years of a B.Sc. <br>
                         <strong>Profile:</strong> 2022-2023 PCSI: Physics and Chemistry. 2023-2024 PC: Physics and Chemistry. <br>
                         <strong>Bachelor Thesis:</strong> IPT 2020, Problem 14: Jumping Beans</p>
@@ -143,27 +180,34 @@
                         <span class="date">2017 &mdash; 2022</span>
                     </div>
                     <div class="timeline-content">
-                        <h4>Sofia High School of Mathematics, Paisiy Hilendarski</h4>
+                        <h3>Sofia High School of Mathematics, Paisiy Hilendarski</h3>
                         <p><strong>Profiles:</strong> Mathematics, Informatics, Physics and Chemistry.</p>
                     </div>
                 </div>
             </section>
 
-            <section id="skills" class="fade-in delay-5">
-                <h3>Skills</h3>
+            <section id="skills">
+                <h2>Skills</h2>
                 <ul class="bullet-list">
                     <li><strong>Programming:</strong> Python (Data Analysis, Numerical Simulations, 5 years), C++ (Computational Physics, 7 years), Basilisk (CFD, Intermediate, 1 internship), Java (Full-Stack, 3 years)</li>
+                    <li><strong>Formalization:</strong> Lean 4 and Mathlib</li>
                     <li><strong>Databases:</strong> SQL/MySQL (4 years)</li>
                     <li><strong>Scientific Visualisation:</strong> Photoshop, Inkscape, Matplotlib</li>
                     <li><strong>Languages:</strong> Bulgarian (Native), English (C2), French (C1), German (B1)</li>
                 </ul>
             </section>
 
-            <section id="projects" class="fade-in delay-5">
-                <h3>Selected Projects</h3>
-                
+            <section id="projects">
+                <h2>Selected Projects</h2>
+
+                <article class="project-card">
+                    <h3>Pet Context Companion</h3>
+                    <p>A cross-platform desktop overlay that shows recent Codex workspaces, usage, and active-agent status beside the Codex pet.</p>
+                    <a href="https://github.com/SamPetkov/pet-context-companion">Source code</a>
+                </article>
+
                 <div class="project-card">
-                    <h4>OSINT and Fact-Checking Initiative</h4>
+                    <h3>OSINT and Fact-Checking Initiative</h3>
                     <span class="date-inline">Nov 2024 &mdash; Jan 2026</span>
                     <p>Dedicated fact-checking and Open Source Intelligence initiative focused on debunking false information and providing credible news about geopolitics (Syria, Ukraine, Sahel).</p>
                     <ul>
@@ -174,8 +218,8 @@
                 </div>
             </section>
 
-            <section id="honors" class="fade-in delay-5">
-                <h3>Awards and Achievements</h3>
+            <section id="honors">
+                <h2>Awards and Achievements</h2>
                 <ul class="bullet-list">
                     <li><strong>Silver Medal</strong>, International Chemistry Olympiad (IChO) (2022)</li>
                     <li><strong>Bronze Medal</strong>, International Chemistry Olympiad (IChO) (2021)</li>
@@ -191,6 +235,6 @@
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261209-folio" defer></script>
 </body>
 </html>
