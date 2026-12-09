@@ -128,3 +128,13 @@ window.addEventListener('load', queueMarginUpdate);
 wideLayout.addEventListener('change', queueMarginUpdate);
 reducedMotion.addEventListener('change', queueMarginUpdate);
 queueMarginUpdate();
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+    const honors = document.querySelector('#honors');
+    const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        honors.classList.add('salute');
+        observer.disconnect();
+    }, { threshold: 0.3 });
+    observer.observe(honors);
+}
