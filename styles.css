@@ -114,20 +114,14 @@ body {
     .dark-mode .vine { filter: brightness(1.7) saturate(.72); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .vine { translate: none; }
-}
-
 .margin-scene { display: none; }
 
 @media screen and (min-width: 74rem) {
-    .illustrated-section { position: relative; }
-
     .margin-scene {
         display: block;
         position: absolute;
-        top: 2rem;
-        width: clamp(6.5rem, (100vw - 56rem) / 2 - 2rem, 8.5rem);
+        top: max(3.75rem, calc(50% - 8rem));
+        width: clamp(5.5rem, (100vw - 56rem) / 2 - 2rem, 7.5rem);
         aspect-ratio: 15 / 32;
         background: url("assets/manuscript-marginalia.webp") var(--scene-position) center / auto 100% no-repeat;
         pointer-events: none;
@@ -135,13 +129,19 @@ body {
 
     .margin-hare {
         --scene-position: 8%;
-        right: calc(100% + var(--folio-padding) + .75rem);
+        right: calc(50% + 28rem + .65rem);
+        translate: 0 var(--vine-shift, 0px);
     }
 
     .margin-animals {
         --scene-position: 90.5%;
-        left: calc(100% + var(--folio-padding) + .75rem);
+        left: calc(50% + 28rem + .65rem);
+        translate: 0 calc(-1 * var(--vine-shift, 0px));
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vine, .margin-scene { translate: none; }
 }
 
 a {
@@ -276,6 +276,14 @@ h3 {
     border-bottom: 1px solid var(--rule);
 }
 
+.coursework h4 {
+    margin: .95rem 0 .35rem;
+    color: var(--rubric);
+    font-size: 1em;
+}
+
+.coursework p { margin-bottom: 0; }
+
 .date, .date-inline {
     color: var(--rubric);
     font-size: .9em;
@@ -335,13 +343,11 @@ li + li { margin-top: .15em; }
 
 .knight-red {
     --knight-position: 11%;
-    --bow: 4deg;
     justify-self: end;
 }
 
 .knight-blue {
     --knight-position: 92.5%;
-    --bow: -4deg;
     justify-self: start;
 }
 
@@ -358,15 +364,8 @@ li + li { margin-top: .15em; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .honors-illumination.salute .honors-knight {
-        animation: knight-salute 950ms ease-in-out;
-    }
-
-    .honors-illumination.salute .knight-blue { animation-delay: 160ms; }
-
-    @keyframes knight-salute {
-        48% { transform: rotate(var(--bow)); }
-    }
+    .knight-red { rotate: var(--knight-lean, 0deg); }
+    .knight-blue { rotate: calc(-1 * var(--knight-lean, 0deg)); }
 }
 
 footer {

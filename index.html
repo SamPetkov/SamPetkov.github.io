@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Uncial+Antiqua&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=20261209-castle-margins">
+    <link rel="stylesheet" href="styles.css?v=20261209-scroll-and-coursework">
 </head>
 <body class="light-mode">
     <button id="theme-toggle" aria-label="Dark mode" aria-pressed="false">
@@ -20,6 +20,8 @@
     <div class="manuscript-vines" aria-hidden="true">
         <canvas class="vine vine-left" width="224" height="1920"></canvas>
         <canvas class="vine vine-right" width="224" height="1920"></canvas>
+        <span class="margin-scene margin-hare"></span>
+        <span class="margin-scene margin-animals"></span>
     </div>
 
     <div class="container">
@@ -58,8 +60,7 @@
                 </p>
             </section>
 
-            <section id="experience" class="illustrated-section">
-                <span class="margin-scene margin-hare" aria-hidden="true"></span>
+            <section id="experience">
                 <h2>Experience</h2>
 
                 <div class="timeline-item">
@@ -163,8 +164,7 @@
                 </div>
             </section>
 
-            <section id="education" class="illustrated-section">
-                <span class="margin-scene margin-animals" aria-hidden="true"></span>
+            <section id="education">
                 <h2>Education</h2>
 
                 <div class="timeline-item">
@@ -180,7 +180,16 @@
                             <li>L3 in Physics, 2024&ndash;2025</li>
                             <li>DENS in Physics, 2024&ndash;2028 (expected)</li>
                         </ul>
-                        <p><strong>Coursework:</strong> Phase Transitions, Biophysics, Probability, Stochastic Processes, Soft Matter and Interfaces, Dynamical Systems and Chaos, Numerical Methods for PDEs (Project: Von Karman sheets & Airfoils), Machine Learning (Project: Non-Gaussian Diffusion - Galaxy Imaging), Relativistic Quantum Mechanics, Intro to QFT, General Relativity, Cosmology.</p>
+                        <div class="coursework">
+                            <h4>Coursework</h4>
+                            <ul class="bullet-list">
+                                <li><strong>Theoretical physics</strong> &mdash; Analytical Mechanics, Particle Physics, Relativistic Quantum Mechanics and Introduction to Quantum Field Theory, General Relativity, Cosmology.</li>
+                                <li><strong>Statistical physics and biophysics</strong> &mdash; Statistical Physics, Phase Transitions, Soft Matter and Interfaces, Biophysics, Advanced Biophysics.</li>
+                                <li><strong>Mathematics and computation</strong> &mdash; Probability, Stochastic Processes, Dynamical Systems and Chaos, Mathematical and Computer Science Fundamentals, Numerical Methods for Physical Differential Equations, Machine Learning Principles and Application, Python for Scientists I (Data Processing and Interfacing).</li>
+                                <li><strong>Laboratory and interdisciplinary study</strong> &mdash; Experimental Laboratory Placement, Neuro- and Biorobotics (Senses and Perception, PSL Week), External Interdisciplinary PSL Week, and Major Challenges of the Ecological and Social Transition.</li>
+                            </ul>
+                            <p><strong>Course projects</strong> &mdash; Von Kármán sheets and airfoils (Numerical Methods), and non-Gaussian diffusion in galaxy imaging (Machine Learning).</p>
+                        </div>
                     </div>
                 </div>
 
@@ -255,6 +264,6 @@
         </footer>
     </div>
 
-    <script src="script.js?v=20261209-honors-knights" defer></script>
+    <script src="script.js?v=20261209-scroll-and-coursework" defer></script>
 </body>
 </html>

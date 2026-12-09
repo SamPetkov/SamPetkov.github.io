@@ -27,10 +27,14 @@ themeToggle.addEventListener('click', () => {
 });
 
 const margins = document.querySelector('.manuscript-vines');
+const honors = document.querySelector('#honors');
 const wideLayout = window.matchMedia('(min-width: 64rem)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let vinesDrawn = false;
 let frame = 0;
+let lastScrollY = window.scrollY;
+let lastMotionFrame = 0;
+let knightLean = 0;
 
 function drawVine(canvas, mirrored) {
     const ctx = canvas.getContext('2d');
@@ -103,8 +107,7 @@ function drawVine(canvas, mirrored) {
     }
 }
 
-function updateMargins() {
-    frame = 0;
+function updateMargins(scrollY) {
     if (!wideLayout.matches) return;
     if (!vinesDrawn) {
         drawVine(margins.querySelector('.vine-left'), false);
@@ -113,28 +116,41 @@ function updateMargins() {
     }
 
     const pageLength = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = pageLength > 0 ? Math.min(1, Math.max(0, window.scrollY / pageLength)) : 0;
+    const progress = pageLength > 0 ? Math.min(1, Math.max(0, scrollY / pageLength)) : 0;
     const shift = reducedMotion.matches ? 0 : (progress - .5) * 32;
     margins.style.setProperty('--vine-shift', `${shift}px`);
 }
 
-function queueMarginUpdate() {
-    if (!frame) frame = requestAnimationFrame(updateMargins);
+function updateScrollEffects(now) {
+    frame = 0;
+    const scrollY = window.scrollY;
+    const elapsed = lastMotionFrame ? Math.max(8, now - lastMotionFrame) : 16;
+    const speed = (scrollY - lastScrollY) / elapsed;
+    lastScrollY = scrollY;
+
+    updateMargins(scrollY);
+
+    const bounds = honors.getBoundingClientRect();
+    if (reducedMotion.matches || bounds.top >= window.innerHeight || bounds.bottom <= 0) {
+        knightLean = 0;
+    } else {
+        const targetLean = Math.max(-5, Math.min(5, speed * 3.2));
+        knightLean += (targetLean - knightLean) * (1 - Math.exp(-elapsed / 85));
+        if (Math.abs(knightLean) < 0.02) knightLean = 0;
+    }
+
+    honors.style.setProperty('--knight-lean', `${knightLean.toFixed(3)}deg`);
+    lastMotionFrame = knightLean ? now : 0;
+    if (knightLean) queueScrollUpdate();
 }
 
-window.addEventListener('scroll', queueMarginUpdate, { passive: true });
-window.addEventListener('resize', queueMarginUpdate);
-window.addEventListener('load', queueMarginUpdate);
-wideLayout.addEventListener('change', queueMarginUpdate);
-reducedMotion.addEventListener('change', queueMarginUpdate);
-queueMarginUpdate();
-
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    const honors = document.querySelector('#honors');
-    const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        honors.classList.add('salute');
-        observer.disconnect();
-    }, { threshold: 0.3 });
-    observer.observe(honors);
+function queueScrollUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateScrollEffects);
 }
+
+window.addEventListener('scroll', queueScrollUpdate, { passive: true });
+window.addEventListener('resize', queueScrollUpdate);
+window.addEventListener('load', queueScrollUpdate);
+wideLayout.addEventListener('change', queueScrollUpdate);
+reducedMotion.addEventListener('change', queueScrollUpdate);
+queueScrollUpdate();
